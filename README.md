@@ -1,5 +1,7 @@
 # READ ME de Yuna BONNIFET
 
+Made alone with the SFML Framework
+
 ## Liste des features
 - Déplacements du player : Oui, le joueur peut sauter par dessus des murs (c'est une intention de ma part de pouvoir sauter par dessus une platforme lorsque elle est au dessus de nous)
 - Editeur ingame avec imgui pour faire les murs et les ennemis : Oui, on peut également déplacer le spawn du player
@@ -12,7 +14,6 @@
 - Screenshake : Oui (lorsque le joueur tire)
 - Muzzle fire : Oui
 - Recul du tire : Oui
-- ReadMe : Oui
 
 Je n'ai pas fait les bonus.
 J'ai cependant pris la libertée d'ajouter des sprites et animations (mon intention dans ce choix c'était de raconter l'histoire d'un poisson mutant accompagné de son poisson de compagnie qui défend le fond des océans contre les humains pollueurs)
@@ -28,7 +29,7 @@ Editeur :
 - Sélectionner dans le menu la catégorie qu'on souhaite modifier puis clique gauche pour ajouter et clique droit pour supprimer sur la grille
 - Appuyer sur le bouton save pour sauvegarder
 
-## Crédits
+## Credits (Images Used)
 - Sprites du joueur + balle : https://dead-pixelsz.itch.io/enemies-series-tiny-enemies7
 - Sprites des enemies : https://itch.io/queue/c/948368/sci-fi-series?game_id=764219&password=
 - Sprites du Pet drone : https://rapidpunches.itch.io/fish-fish-seaturtle-pack
