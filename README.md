@@ -1,31 +1,29 @@
-# READ ME de Yuna BONNIFET
+# Platformer Shooter
+The story of a mutant fish with his fish pet defending the deep sea from human polluting.
 
-Made alone with the SFML Framework
+Made alone in a few days with the SFML Framework
 
-## Liste des features
-- Déplacements du player : Oui, le joueur peut sauter par dessus des murs (c'est une intention de ma part de pouvoir sauter par dessus une platforme lorsque elle est au dessus de nous)
-- Editeur ingame avec imgui pour faire les murs et les ennemis : Oui, on peut également déplacer le spawn du player
-- Load / Save sur disque : Oui, suffit d'appuyer sur le bouton Save lorsque en pause dans le menu d'édition
-- Ennemis avec ia à moustache basiques: Oui, ils se tourne dès qu'ils ne peuvent plus avancer dans une direction, vous tue au contact
-- Death ray / Bresenham : j'ai choisi d'utiliser l'algo de Bresenham pour la vision du Pet Drone (le poisson) afin qu'il ne tire que si il voit l'ennemi et si il est assez proche
-- Support manette : Oui 
-- Homing magic missile : Oui, c'est le Pet Drone qui en lance si assez proche
-- Pet Drone : Oui
-- Screenshake : Oui (lorsque le joueur tire)
-- Muzzle fire : Oui
-- Recul du tire : Oui
-
-Je n'ai pas fait les bonus.
-J'ai cependant pris la libertée d'ajouter des sprites et animations (mon intention dans ce choix c'était de raconter l'histoire d'un poisson mutant accompagné de son poisson de compagnie qui défend le fond des océans contre les humains pollueurs)
+## Feature list
+- Player controller
+- Gamepad support
+- Pet Drone that shoot homing magic missile when he sees an enemy (using Bresenham algorithm + close enough distance)
+- Gun :
+  - Screenshake when shooting
+  - Muzzle fire vfx
+  - Recoil when shooting
+- Level Editor :
+  - Ingame editor with imgui to add and remove enemies and walls but also changing player's spawnpoint.
+  - Load/Save on disk : Can save the new level by clicking on the save button
+  - Enemies basic AI that kill you on contact and turn when there's a wall in front of them.
 
 ## Controls
-En Jeu : 
+In game : 
 - Q et D : pour se déplacer de gauche à droite
 - Espace : pour sauter
 - P : pour tirer des balles
 (Ne vous faites pas toucher par un ennemi, sinon vous mourrez)
 
-Editeur : 
+Level editor : 
 - Sélectionner dans le menu la catégorie qu'on souhaite modifier puis clique gauche pour ajouter et clique droit pour supprimer sur la grille
 - Appuyer sur le bouton save pour sauvegarder
 
