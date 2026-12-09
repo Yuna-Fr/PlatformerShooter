@@ -4,7 +4,9 @@ Made alone in a few days with the SFML Framework
 
 The story of a mutant fish with his fish pet defending the deep sea from human polluting.
 
-![Gameplay Video](Videos\Gameplay.mp4)
+
+https://github.com/user-attachments/assets/1689c414-6899-453e-9461-bb6b9eb91d9e
+
 
 ## Feature list
 - Player controller
@@ -18,6 +20,16 @@ The story of a mutant fish with his fish pet defending the deep sea from human p
   - Ingame editor with imgui to add and remove enemies and walls but also changing player's spawnpoint.
   - Load/Save on disk : Can save the new level by clicking on the save button
   - Enemies basic AI that kill you on contact and turn when there's a wall in front of them.
+ 
+
+
+
+https://github.com/user-attachments/assets/05e3c450-b407-4b96-9fbd-06b993d8406d
+
+
+
+
+
 
 ## Controls
 In game :
