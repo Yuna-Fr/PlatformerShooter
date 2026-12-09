@@ -9,7 +9,7 @@ Bullet::Bullet(std::shared_ptr<sf::Sprite> sprite, float x, float y, bool faceRi
 	sprite->setOrigin(0, FRAME_HEIGHT);
 
 	setPosGrid(x, y);
-	ry = 0.99f;
+	offsetY = 0.99f;
 	syncPos();
 }
 
@@ -23,23 +23,23 @@ void Bullet::update(double dt)
 		return;
 	}
 
-	dx = (isFacingRight ? SPEED : -SPEED);
-	rx += dx * dt;
+	directionX = (isFacingRight ? SPEED : -SPEED);
+	offsetX += directionX * dt;
 
-	if (rx > 1.0f || rx < 0.0f)
+	if (offsetX > 1.0f || offsetX < 0.0f)
 	{
-		int nextCx = isFacingRight ? cx + 1 : cx - 1;
-		float nextRx = isFacingRight ? rx - 1.f : rx + 1.f;
+		int nextCx = isFacingRight ? cellX + 1 : cellX - 1;
+		float nextRx = isFacingRight ? offsetX - 1.f : offsetX + 1.f;
 
-		if (g.hasCollision(nextCx + rx, cy) || g.hasCollision(nextCx + rx, cy - 1.f))
+		if (g.hasCollision(nextCx + offsetX, cellY) || g.hasCollision(nextCx + offsetX, cellY - 1.f))
 		{
-			dx = 0;
+			directionX = 0;
 			waitToDie = true;
 		}
 		else
 		{
-			cx = nextCx;
-			rx = nextRx;
+			cellX = nextCx;
+			offsetX = nextRx;
 		}
 	}
 

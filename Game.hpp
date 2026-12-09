@@ -22,64 +22,64 @@ class Game
 public:
 	enum class CellType { Wall, Enemy, Player };
 
-	sf::RenderWindow*				win = nullptr;
-	sf::View						camera;
+	sf::RenderWindow* win = nullptr;
+	sf::View camera;
 
-	sf::RectangleShape				bg;
-	HotReloadShader*				bgShader = nullptr;
+	sf::RectangleShape bg;
+	HotReloadShader* bgShader = nullptr;
 
-	bool							closing = false;
+	bool closing = false;
 
 	//Screen shake
-	float							shakeTime = 0.f;
-	float							shakeDuration = 0.f;
-	float							shakeStrength = 0.f;
+	float shakeTime = 0.f;
+	float shakeDuration = 0.f;
+	float shakeStrength = 0.f;
 
 	//Entities and Walls
-	std::shared_ptr<Player>			player;
-	std::shared_ptr<Pet>			pet;
+	std::shared_ptr<Player> player;
+	std::shared_ptr<Pet> pet;
 	std::vector< std::shared_ptr<Enemy>> enemies;
 	std::vector<std::shared_ptr<Entity>> bullets;
 
-	std::vector<sf::Vector2i>		walls;
+	std::vector<sf::Vector2i> walls;
 	std::vector<sf::RectangleShape> wallSprites;
 
 	//Textures
-	sf::Texture						bgTexture;
-	sf::Texture						playerTexture;
-	sf::Texture						petTexture;
-	sf::Texture						enemyTexture;
-	sf::Texture						bulletTexture;
-	sf::Texture						petBulletTexture;
+	sf::Texture bgTexture;
+	sf::Texture playerTexture;
+	sf::Texture	petTexture;
+	sf::Texture	enemyTexture;
+	sf::Texture	bulletTexture;
+	sf::Texture	petBulletTexture;
 
-	//For Editor
-	bool							inEditor = false;
-	CellType						editMode = CellType::Wall;
+	//Editor
+	bool inEditor = false;
+	CellType editMode = CellType::Wall;
 
-	static Game*					instance;
+	static Game* instance;
 
 	Game(sf::RenderWindow* win);
 
-	void						cacheWalls();
-	void						spawnPlayer(float x, float y);
-	void						spawnEnemies(float x, float y);
-	void						spawnPlayerBullet(float x, float y, bool faceRight);
-	std::shared_ptr<PetBullet>	spawnPetBullet(float x, float y, const std::shared_ptr<Enemy>& e);
+	void cacheWalls();
+	void spawnPlayer(float x, float y);
+	void spawnEnemies(float x, float y);
+	void spawnPlayerBullet(float x, float y, bool faceRight);
+	std::shared_ptr<PetBullet> spawnPetBullet(float x, float y, const std::shared_ptr<Enemy>& e);
 
-	void						update(double dt);
-	void						draw(sf::RenderWindow& win);
+	void update(double dt);
+	void draw(sf::RenderWindow& win);
 
-	void						processInput(sf::Event ev);
-	void						pollInput(double dt);
+	void processInput(sf::Event ev);
+	void pollInput(double dt);
 
-	bool						hasCollision(int gridx, int gridy);
-	void						manageDeadEntities();
-	void						shakeScreen(float duration, float strength);
-	void						updateShake(double dt);
+	bool hasCollision(int gridx, int gridy);
+	void manageDeadEntities();
+	void shakeScreen(float duration, float strength);
+	void updateShake(double dt);
 
-	void						drawGrid(sf::RenderWindow& win);
-	void						loadLevel(const std::string& filename);
-	void						saveLevel(const std::string& filename);
+	void drawGrid(sf::RenderWindow& win);
+	void loadLevel(const std::string& filename);
+	void saveLevel(const std::string& filename);
 
-	void						im();
+	void im();
 };

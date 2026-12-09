@@ -6,7 +6,8 @@
 
 #include "Lib.hpp"
 
-string HotReloadShader::getFileContent(const std::string & path) {
+string HotReloadShader::getFileContent(const std::string & path) 
+{
 	string res;
 
 	FILE * f = fopen(path.c_str(), "r");
@@ -18,7 +19,8 @@ string HotReloadShader::getFileContent(const std::string & path) {
 	res.resize(totalLen);
 
 	size_t totalSize = 0;
-	while (totalLen > 0) {
+	while (totalLen > 0) 
+	{
 		size_t sizeRead = fread(&res[totalSize], 1, totalLen, f);
 		if (feof(f)) {
 			break;
@@ -29,7 +31,8 @@ string HotReloadShader::getFileContent(const std::string & path) {
 	fclose(f);
 	return res;
 }
-void HotReloadShader::tick() {
+void HotReloadShader::tick() 
+{
 	struct stat mt;
 	bool hasOneChanged = false;
 
@@ -79,9 +82,11 @@ void HotReloadShader::tick() {
 	}
 }
 
-void HotReloadShader::update(double dt) {
+void HotReloadShader::update(double dt)
+{
 	if (!enableHotReloading)
 		return;
+
 	time += dt;
 	if (time > 1) {
 		tick();

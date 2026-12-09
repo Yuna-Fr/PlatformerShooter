@@ -1,9 +1,7 @@
 #include "Lib.hpp"
 #include <SFML/Graphics.hpp>
 
-//in secs
-
-double Lib::getTimeStamp() //retourne le temps actuel en seconde
+double Lib::getTimeStamp() //in seconds
 {
 	std::chrono::nanoseconds ns =
 		duration_cast<std::chrono::nanoseconds>(system_clock::now().time_since_epoch());

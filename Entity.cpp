@@ -8,31 +8,31 @@ void Entity::dies()
 	waitToDie = true;
 }
 
-void Entity::setPosPixel(float px, float py)
+void Entity::setPosPixel(float pixelX, float pixelY)
 {
-	cx = px / C::GRID_SIZE;
-	cy = py / C::GRID_SIZE;
+	cellX = pixelX / C::GRID_SIZE;
+	cellY = pixelY / C::GRID_SIZE;
 
-	rx = (px - (cx * C::GRID_SIZE)) / (float)C::GRID_SIZE;
-	ry = (py - (cy * C::GRID_SIZE)) / (float)C::GRID_SIZE;
+	offsetX = (pixelX - (cellX * C::GRID_SIZE)) / (float)C::GRID_SIZE;
+	offsetY = (pixelY - (cellY * C::GRID_SIZE)) / (float)C::GRID_SIZE;
 
 	syncPos();
 }
 
 void Entity::setPosGrid(float _cx, float _cy)
 {
-	cx = (int)_cx;
-	rx = _cx - cx;
+	cellX = (int)_cx;
+	offsetX = _cx - cellX;
 
-	cy = (int)_cy;
-	ry = _cy - cy;
+	cellY = (int)_cy;
+	offsetY = _cy - cellY;
 
 	syncPos();
 }
 
 void Entity::syncPos() 
 {
-	sf::Vector2f pos = { (cx + rx) * C::GRID_SIZE, (cy + ry) * C::GRID_SIZE };
+	sf::Vector2f pos = { (cellX + offsetX) * C::GRID_SIZE, (cellY + offsetY) * C::GRID_SIZE };
 	sprite->setPosition(pos);
 }
 
@@ -52,5 +52,5 @@ void Entity::draw(sf::RenderWindow& win)
 
 sf::Vector2i Entity::getPosGrid()
 {
-	return sf::Vector2i((cx + rx), (cy + ry));
+	return sf::Vector2i((cellX + offsetX), (cellY + offsetY));
 }

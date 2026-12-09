@@ -15,10 +15,11 @@
 
 Game* Game::instance = 0;
 
-static int cols = C::RES_X / C::GRID_SIZE;
+static int cols = C::WINDOW_RESOLUTION_X / C::GRID_SIZE;
 static int lastLine = C::RES_Y / C::GRID_SIZE - 1;
 
-Game::Game(sf::RenderWindow * win) {
+Game::Game(sf::RenderWindow * win) 
+{
 	this->win = win;
 	instance = this;
 	camera = win->getDefaultView();
@@ -30,7 +31,7 @@ Game::Game(sf::RenderWindow * win) {
 	else bgTexture.setSmooth(false);
 
 	bg.setTexture(&bgTexture);
-	bg.setSize(sf::Vector2f(C::RES_X, C::RES_Y));
+	bg.setSize(sf::Vector2f(C::WINDOW_RESOLUTION_X, C::RES_Y));
 
 	bgShader = new HotReloadShader("res/bg.vert", "res/bg.frag"); 
 
@@ -96,7 +97,8 @@ std::shared_ptr<PetBullet> Game::spawnPetBullet(float x, float y, const std::sha
 
 #pragma endregion
 
-void Game::processInput(sf::Event ev) {
+void Game::processInput(sf::Event ev)
+{
 	if (ev.type == sf::Event::Closed){
 		win->close();
 		closing = true;
@@ -136,7 +138,8 @@ void Game::update(double dt)
 	manageDeadEntities();
 }
 
-void Game::draw(sf::RenderWindow& win) {
+void Game::draw(sf::RenderWindow& win)
+{
 	if (closing) return;
 
 	win.setView(camera);
@@ -207,7 +210,7 @@ bool Game::hasCollision(int gridx, int gridy)
 	if (gridx < 1) 
 		return true;
 
-	auto wallRightX = (C::RES_X / C::GRID_SIZE) - 1;
+	auto wallRightX = (C::WINDOW_RESOLUTION_X / C::GRID_SIZE) - 1;
 	if (gridx >= wallRightX) 
 		return true;
 
@@ -223,7 +226,6 @@ bool Game::hasCollision(int gridx, int gridy)
 void Game::manageDeadEntities()
 {
 	// Detect bullet collisions with walls
-
 	if (enemies.empty() && !bullets.empty())
 	{
 		for (auto bIndex = bullets.begin(); bIndex != bullets.end(); )
@@ -260,7 +262,7 @@ void Game::manageDeadEntities()
 					continue;
 				}
 
-				if (e->cx == b->cx && e->cy == b->cy)
+				if (e->cellX == b->cellX && e->cellY == b->cellY)
 				{
 					e->dies();
 					b->dies();
@@ -270,7 +272,7 @@ void Game::manageDeadEntities()
 			}
 
 			// Detect player collision with entities
-			if (!player->isDead && e->cx == player->cx && e->cy == player->cy)
+			if (!player->isDead && e->cellX == player->cellX && e->cellY == player->cellY)
 				player->dies();
 
 			++eIndex;
@@ -297,13 +299,13 @@ void Game::updateShake(double dt)
 		float offsetY = ((rand() / (float)RAND_MAX) * 2.f - 1.f) * strength;
 
 		camera.setCenter(
-			C::RES_X * 0.5f + offsetX,
+			C::WINDOW_RESOLUTION_X * 0.5f + offsetX,
 			C::RES_Y * 0.5f + offsetY
 		);
 	}
-	else if (camera.getCenter().x != C::RES_X * 0.5f || camera.getCenter().y != C::RES_Y * 0.5f)
+	else if (camera.getCenter().x != C::WINDOW_RESOLUTION_X * 0.5f || camera.getCenter().y != C::RES_Y * 0.5f)
 	{
-		camera.setCenter(C::RES_X * 0.5f, C::RES_Y * 0.5f);
+		camera.setCenter(C::WINDOW_RESOLUTION_X * 0.5f, C::RES_Y * 0.5f);
 	}
 }
 
@@ -323,7 +325,7 @@ void Game::drawGrid(sf::RenderWindow& win)
 
 	if (gridLines.getVertexCount() == 0)
 	{
-		int cols = C::RES_X / C::GRID_SIZE;
+		int cols = C::WINDOW_RESOLUTION_X / C::GRID_SIZE;
 		int rows = C::RES_Y / C::GRID_SIZE;
 
 		sf::Color lineColor(150, 150, 150, 50);
@@ -341,7 +343,7 @@ void Game::drawGrid(sf::RenderWindow& win)
 		{
 			float y = j * C::GRID_SIZE;
 			gridLines.append(sf::Vertex({ 0, y }, lineColor));
-			gridLines.append(sf::Vertex({ (float)C::RES_X, y }, lineColor));
+			gridLines.append(sf::Vertex({ (float)C::WINDOW_RESOLUTION_X, y }, lineColor));
 		}
 	}
 
@@ -389,10 +391,10 @@ void Game::saveLevel(const std::string& filename)
 	if (!file.is_open()) return;
 	 
 	if (player)
-		file << "PLAYER " << player->cx << " " << player->cy << "\n";
+		file << "PLAYER " << player->cellX << " " << player->cellY << "\n";
 
 	for (auto e : enemies)
-		file << "ENEMY " << e->cx << " " << e->cy << "\n";
+		file << "ENEMY " << e->cellX << " " << e->cellY << "\n";
 
 	for (auto& w : walls)
 		file << "WALL " << w.x << " " << w.y << "\n";
@@ -468,7 +470,7 @@ void Game::im()
 				else if (editMode == CellType::Enemy)
 				{
 					for (auto& e : enemies) {
-						if (e && std::floor((e->cx + e->rx)) == gridX && std::floor((e->cy + e->ry)) == gridY)
+						if (e && std::floor((e->cellX + e->offsetX)) == gridX && std::floor((e->cellY + e->offsetY)) == gridY)
 							return;
 					}
 
@@ -479,7 +481,7 @@ void Game::im()
 					if (player)
 					{
 						player->setPosGrid((float)gridX, (float)gridY);
-						player->ry = 0.99f;
+						player->offsetY = 0.99f;
 						player->syncPos();
 					}
 					else
@@ -504,7 +506,7 @@ void Game::im()
 				{
 					for (auto& e : enemies)
 					{
-						if (e && std::floor((e->cx + e->rx)) == gridX && std::floor((e->cy + e->ry)) == gridY) {
+						if (e && std::floor((e->cellX + e->offsetX)) == gridX && std::floor((e->cellY + e->offsetY)) == gridY) {
 							enemies.erase(std::remove(enemies.begin(), enemies.end(), e), enemies.end());
 							break;
 						}
@@ -515,7 +517,7 @@ void Game::im()
 					if (player)
 					{
 						player->setPosGrid((float)gridX, (float)gridY);
-						player->ry = 0.99f;
+						player->offsetY = 0.99f;
 						player->syncPos();
 					}
 				}

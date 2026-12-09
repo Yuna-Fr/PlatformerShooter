@@ -1,7 +1,7 @@
 #include "Bloom.hpp"
 using namespace std;
 
-//not a professionnal bloom ( go for pyramid ) it is fast though because only two passes with small kernels
+//not a professionnal bloom ( should go for pyramid ) it is fast though because only two passes with small kernels
 void Bloom::m_gaussian_kernel(float* dest, int size, float radius)
 {
 	float* k;
@@ -34,7 +34,8 @@ void Bloom::m_gaussian_kernel(float* dest, int size, float radius)
 	}
 }
 
-void Bloom::getKernelOffsets(float dx, vector<float>& _kernel, vector<sf::Glsl::Vec2>& _offsets, float offsetScale, bool isHoriz) {
+void Bloom::getKernelOffsets(float dx, vector<float>& _kernel, vector<sf::Glsl::Vec2>& _offsets, float offsetScale, bool isHoriz)
+{
 	int kernel_size = (int)(dx / 0.65f + 0.5f) * 2 + 1;
 
 	_kernel.clear();
@@ -54,8 +55,8 @@ void Bloom::getKernelOffsets(float dx, vector<float>& _kernel, vector<sf::Glsl::
 	}
 }
 
-void Bloom::blur(float dx, sf::Texture* source, sf::Shader* _blurShader, sf::RenderTexture* destX, sf::RenderTexture* destFinal) {
-
+void Bloom::blur(float dx, sf::Texture* source, sf::Shader* _blurShader, sf::RenderTexture* destX, sf::RenderTexture* destFinal)
+{
 	vector<float> kernelX;
 	vector<float> kernelY;
 	vector<sf::Glsl::Vec2> offsets;
@@ -131,5 +132,4 @@ void Bloom::render(
 	sp.setColor(c);
 
 	window.draw(sp, rs);
-	//window.draw(sp);
 }

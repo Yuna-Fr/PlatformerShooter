@@ -4,13 +4,13 @@
 class Enemy : public Entity
 {
 public:
-    static constexpr float  SPEED = 3.0f;
+    static constexpr float SPEED = 3.0f;
 
 	// Animation constants
-    static constexpr float  SCALE = 2.7f;
-    static constexpr int    FRAME_COUNT = 6;
-    static constexpr int    FRAME_WIDTH = 32;
-    static constexpr int    FRAME_HEIGHT = 138 / FRAME_COUNT;
+    static constexpr float SCALE = 2.7f;
+    static constexpr int FRAME_COUNT = 6;
+    static constexpr int FRAME_WIDTH = 32;
+    static constexpr int FRAME_HEIGHT = 138 / FRAME_COUNT;
 
     Enemy(std::shared_ptr<sf::Sprite> sprite, float x, float y);
 

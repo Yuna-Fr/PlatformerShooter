@@ -9,7 +9,7 @@ Player::Player(std::shared_ptr<sf::Sprite> sprite, float x, float y) : Entity(sp
 	sprite->setOrigin(FRAME_WIDTH * 0.5, 25);
 
 	setPosGrid(x, y);
-	ry = 0.99f;
+	offsetY = 0.99f;
 	syncPos();
 
 	animSpeed = 0.08f;
@@ -25,33 +25,33 @@ void Player::update(double dt)
 	{
 		isFacingRight = (inputX > 0) ? true : false;
 		sprite->setScale(isFacingRight ? abs(SCALE) : -abs(SCALE), SCALE);
-		dx += inputX * normaliziedDt;
+		directionX += inputX * normaliziedDt;
 	}
 
-	dx += recoil;
-	dy += gravity * dt;
+	directionX += recoil;
+	directionY += gravity * dt;
 
-	dx *= pow(frx, normaliziedDt);
-	dy *= pow(fry, normaliziedDt);
+	directionX *= pow(frx, normaliziedDt);
+	directionY *= pow(fry, normaliziedDt);
 	recoil *= pow(frx, normaliziedDt);
 
-	rx += dx * dt;
-	ry += dy * dt;
+	offsetX += directionX * dt;
+	offsetY += directionY * dt;
 
 	animate(dt);
 
 	if (waitToDie) return;
 	
 	// Horizontal Movements
-	if (rx > 1.0f || rx < 0.0f)
+	if (offsetX > 1.0f || offsetX < 0.0f)
 	{
-		bool directionRight = (rx > 1.0f) ? true : false;
-		int nextCx = directionRight ? cx + 1 : cx;
+		bool directionRight = (offsetX > 1.0f) ? true : false;
+		int nextCx = directionRight ? cellX + 1 : cellX;
 
-		if (g.hasCollision(nextCx + rx, cy + ry) || g.hasCollision(nextCx + rx, cy + ry - 1))
+		if (g.hasCollision(nextCx + offsetX, cellY + offsetY) || g.hasCollision(nextCx + offsetX, cellY + offsetY - 1))
 		{
-			dx = 0;
-			rx = directionRight ? 0.99f : 0;
+			directionX = 0;
+			offsetX = directionRight ? 0.99f : 0;
 		}
 		else
 		{
@@ -59,54 +59,54 @@ void Player::update(double dt)
 
 			if (directionRight)
 			{
-				cx++;
-				rx--;
+				cellX++;
+				offsetX--;
 			}
 			else
 			{
-				cx--;
-				rx++;
+				cellX--;
+				offsetX++;
 			}
 		}
 	}
 
 	// Vertical Movements
-	if (dy > 0)
+	if (directionY > 0)
 	{
 		bool hitGround = false;
-		int currentCell = static_cast<int>(std::floor(cx + rx));
+		int currentCell = static_cast<int>(std::floor(cellX + offsetX));
 
 		// if pos is between 2 cells, test the second one (to not fall through on an edge)
-		if (cx + rx != currentCell) 
+		if (cellX + offsetX != currentCell) 
 		{
 			int secondCell = currentCell + 1;
-			hitGround = g.hasCollision(currentCell, cy + ry) || g.hasCollision(secondCell, cy + ry);
+			hitGround = g.hasCollision(currentCell, cellY + offsetY) || g.hasCollision(secondCell, cellY + offsetY);
 		}
 		else
-			hitGround = g.hasCollision(currentCell, cy + ry);
+			hitGround = g.hasCollision(currentCell, cellY + offsetY);
 
 		if (hitGround)
 		{
 			setGravity(false);
 			jumping = false;
-			dy = 0;
-			ry = 0.99f;
+			directionY = 0;
+			offsetY = 0.99f;
 		}
-		else if (ry > 1)
+		else if (offsetY > 1)
 		{
 			setGravity(true);
-			cy++;
-			ry--;
+			cellY++;
+			offsetY--;
 		}
 	}
-	else if (dy < 0) // Jump, No collision test to be able to jump through platforms
+	else if (directionY < 0) // Jump, No collision test to be able to jump through platforms
 	{
 		setGravity(true);
 
-		while (ry < 0)
+		while (offsetY < 0)
 		{
-			cy--;
-			ry++;
+			cellY--;
+			offsetY++;
 		}
 	}
 
@@ -119,7 +119,7 @@ void Player::shoot()
 {
 	if (!shooting) 
 	{
-		g.spawnPlayerBullet(cx + rx, cy, isFacingRight);
+		g.spawnPlayerBullet(cellX + offsetX, cellY, isFacingRight);
 		shooting = true;
 	}
 
@@ -130,7 +130,7 @@ void Player::jump()
 {
 	if (jumping) return;
 
-	dy -= 35;
+	directionY -= 35;
 	jumping = true;
 	setGravity(true);
 }
@@ -170,7 +170,7 @@ void Player::animate(float dt)
 			end = IDLE_E;
 		}
 		// Walk
-		else if (std::abs(dx) > 0.01f)
+		else if (std::abs(directionX) > 0.01f)
 		{
 			animSpeed = 0.08f;
 			start = WALK_S;
@@ -204,36 +204,36 @@ bool Player::im()
 
 	Value("isFacingRight", isFacingRight);
 	Value("jumping", jumping);
-	Value("cx", cx);
-	Value("cy", cy);
+	Value("cx", cellX);
+	Value("cy", cellY);
 
-	Value("rx", rx);
-	Value("ry", ry);
+	Value("rx", offsetX);
+	Value("ry", offsetY);
 
 	sf::Vector2i pix = getPosGrid();
 	chg |= DragInt2("pix x/pix y", &pix.x, 1.0f, -2000, 2000);
 	if (chg)
 		setPosPixel(pix.x, pix.y);
 
-	chg |= DragInt2("cx/cy", &cx, 1.0f, -2000, 2000);
+	chg |= DragInt2("cx/cy", &cellX, 1.0f, -2000, 2000);
 
-	sf::Vector2f coo = { cx + rx, cy + ry };
+	sf::Vector2f coo = { cellX + offsetX, cellY + offsetY };
 	bool chgCoo = DragFloat2("coo grid x/y", &coo.x, 1.0f, -2000, 2000);
 	if (chgCoo)
 		setPosGrid(coo.x, coo.y);
 
-	chg |= DragFloat2("dx/dy", &dx, 0.01f, -20, 20);
+	chg |= DragFloat2("dx/dy", &directionX, 0.01f, -20, 20);
 	chg |= DragFloat2("frx/fry", &frx, 0.001f, 0, 1);
 	chg |= DragFloat("gravy/fry", &gravity, 0.001f, -2, 2);
 
 	if (Button("reset"))
 	{
-		cx = 3;
-		cy = 54;
-		rx = 0.5f;
-		ry = 0.99f;
+		cellX = 3;
+		cellY = 54;
+		offsetX = 0.5f;
+		offsetY = 0.99f;
 
-		dx = dy = 0;
+		directionX = directionY = 0;
 		jumping = false;
 	}
 

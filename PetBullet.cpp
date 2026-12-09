@@ -10,7 +10,7 @@ PetBullet::PetBullet(std::shared_ptr<sf::Sprite> sprite, float x, float y, const
 
 	targetEnemy = target;
 	setPosGrid(x, y);
-	ry = 0.99f;
+	offsetY = 0.99f;
 	syncPos();
 }
 
@@ -33,41 +33,41 @@ void PetBullet::update(double dt)
 
 	Vector2<int> targetPos = enemy->getPosGrid();
 
-	if (targetPos.x == cx && targetPos.y == cy)
+	if (targetPos.x == cellX && targetPos.y == cellY)
 	{
-		dx = dy = 0.0f;
+		directionX = directionY = 0.0f;
 		return;
 	}
 
-	dx = (targetPos.x > cx) ? SPEED : (targetPos.x < cx ? -SPEED : 0.0f);
-	dy = (targetPos.y > cy) ? SPEED : (targetPos.y < cy ? -SPEED : 0.0f);
+	directionX = (targetPos.x > cellX) ? SPEED : (targetPos.x < cellX ? -SPEED : 0.0f);
+	directionY = (targetPos.y > cellY) ? SPEED : (targetPos.y < cellY ? -SPEED : 0.0f);
 
-	ry += dy * dt;
-	rx += dx * dt;
+	offsetY += directionY * dt;
+	offsetX += directionX * dt;
 
-	if (rx > 1.0f) {
-		rx--;
-		cx++;
+	if (offsetX > 1.0f) {
+		offsetX--;
+		cellX++;
 	}
-	else if (rx < 0.0f) {
-		rx++;
-		cx--;
-	}
-
-	if (ry > 2.0f) {
-		ry--;
-		cy++;
-	}
-	else if (ry < -1.0f) {
-		ry++;
-		cy--;
+	else if (offsetX < 0.0f) {
+		offsetX++;
+		cellX--;
 	}
 
-	float bx = (cx + rx) * C::GRID_SIZE;
-	float by = (cy + ry) * C::GRID_SIZE;
+	if (offsetY > 2.0f) {
+		offsetY--;
+		cellY++;
+	}
+	else if (offsetY < -1.0f) {
+		offsetY++;
+		cellY--;
+	}
 
-	float tx = (enemy->cx + enemy->rx) * C::GRID_SIZE;
-	float ty = (enemy->cy + enemy->ry) * C::GRID_SIZE;
+	float bx = (cellX + offsetX) * C::GRID_SIZE;
+	float by = (cellY + offsetY) * C::GRID_SIZE;
+
+	float tx = (enemy->cellX + enemy->offsetX) * C::GRID_SIZE;
+	float ty = (enemy->cellY + enemy->offsetY) * C::GRID_SIZE;
 
 	float angle = std::atan2((ty - by), (tx - bx)) * 180.f / 3.14f;
 

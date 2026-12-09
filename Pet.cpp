@@ -10,8 +10,8 @@ Pet::Pet(std::shared_ptr<sf::Sprite> sprite) : Entity(sprite)
 	sprite->setOrigin(FRAME_WIDTH * 0.5, 25);
 
 	setPosGrid(20, 20);
-	rx = 0;
-	ry = 0.99f;
+	offsetX = 0;
+	offsetY = 0.99f;
 	syncPos();
 
 	isFacingRight = false;
@@ -41,10 +41,10 @@ void Pet::update(double dt)
 				{
 					if (e->isDead) continue;
 
-					float dist = std::abs((e->cx + e->rx) - (cx + rx));
+					float dist = std::abs((e->cellX + e->offsetX) - (cellX + offsetX));
 					if (dist < targetDist)
 					{
-						if (canSee(e->cx, e->cy))
+						if (canSee(e->cellX, e->cellY))
 						{
 							targetDist = dist;
 							target = e;
@@ -53,7 +53,7 @@ void Pet::update(double dt)
 				}
 
 				if (target) {
-					bullet = g.spawnPetBullet(cx + rx, cy + ry, target);
+					bullet = g.spawnPetBullet(cellX + offsetX, cellY + offsetY, target);
 					bulletTimer = 0.f;
 				}
 			}
@@ -62,9 +62,9 @@ void Pet::update(double dt)
 		Vector2<int> targetPos = p->getPosGrid();
 		targetPos = p->isFacingRight ? targetPos + Vector2<int>{-3, -3} : targetPos + Vector2<int>{3, -3};
 
-		if (targetPos.x == cx && targetPos.y == cy)
+		if (targetPos.x == cellX && targetPos.y == cellY)
 		{
-			dx = 0;
+			directionX = 0;
 			animSpeed = 0.5f;
 			sprite->setScale(p->isFacingRight ? -abs(SCALE) : abs(SCALE), SCALE);
 			return;
@@ -72,47 +72,47 @@ void Pet::update(double dt)
 		
 		animSpeed = 0.3f;
 
-		if (cy < targetPos.y)
-			dy = SPEED;
-		else if (cy > targetPos.y)
-			dy = -SPEED;
+		if (cellY < targetPos.y)
+			directionY = SPEED;
+		else if (cellY > targetPos.y)
+			directionY = -SPEED;
 		else
-			dy = 0;
+			directionY = 0;
 
-		if (cx < targetPos.x) {
+		if (cellX < targetPos.x) {
 			isFacingRight = true;
-			dx = SPEED;
+			directionX = SPEED;
 		}
-		else if (cx > targetPos.x) {
+		else if (cellX > targetPos.x) {
 			isFacingRight = false;
-			dx = -SPEED;
+			directionX = -SPEED;
 		}
 		else {
 			isFacingRight = p->isFacingRight;
-			dx = 0;
+			directionX = 0;
 		}
 
-		ry += dy * dt;
-		rx += dx * dt;
+		offsetY += directionY * dt;
+		offsetX += directionX * dt;
 
-		if (dy > 0 && ry > 2)
+		if (directionY > 0 && offsetY > 2)
 		{
-			ry--;
-			cy++;
+			offsetY--;
+			cellY++;
 		}
-		else if (dy < 0 && ry < -1)
+		else if (directionY < 0 && offsetY < -1)
 		{
-			cy--;
-			ry++;
+			cellY--;
+			offsetY++;
 		}
 
-		if (rx > 1.0f || rx < 0.0f)
+		if (offsetX > 1.0f || offsetX < 0.0f)
 		{
-			int nextCx = isFacingRight ? cx + 1 : cx - 1;
-			float nextRx = isFacingRight ? rx - 1.f : rx + 1.f;
+			int nextCx = isFacingRight ? cellX + 1 : cellX - 1;
+			float nextRx = isFacingRight ? offsetX - 1.f : offsetX + 1.f;
 
-			cx = nextCx;
-			rx = nextRx;
+			cellX = nextCx;
+			offsetX = nextRx;
 		}
 
 		sprite->setScale(isFacingRight ? -abs(SCALE) : abs(SCALE), SCALE);
@@ -127,8 +127,8 @@ bool Pet::im()
 
 bool Pet::canSee(int targetX, int targetY) // Bresenham's line algorithm
 {
-	int petX = cx;
-	int petY = cy;
+	int petX = cellX;
+	int petY = cellY;
 
 	bool swapXY = std::abs(targetY - petY) > std::abs(targetX - petX);
 
@@ -157,7 +157,7 @@ bool Pet::canSee(int targetX, int targetY) // Bresenham's line algorithm
 		int worldY = swapXY ? x : y;
 
 		// Ignore starting tile, allow target tile
-		if (!(worldX == cx && worldY == cy))
+		if (!(worldX == cellX && worldY == cellY))
 		{
 			if (g.hasCollision(worldX, worldY))
 				return false;

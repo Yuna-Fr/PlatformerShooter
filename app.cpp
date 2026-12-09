@@ -43,7 +43,7 @@ int main()
 {
     cout << "Hello World!\n";
 	
-    sf::RenderWindow window(sf::VideoMode(C::RES_X, C::RES_Y,32), "SFML works!");
+    sf::RenderWindow window(sf::VideoMode(C::WINDOW_RESOLUTION_X, C::RES_Y,32), "SFML works!");
     //sf::RenderWindow window(sf::VideoMode(800, 600,32), "SFML works!");
     //sf::RenderWindow window(sf::VideoMode(1280, 720,32), "SFML works!");
 	window.setVerticalSyncEnabled(false);
@@ -134,9 +134,8 @@ int main()
 			ImGui::Value("size x", sz.x);
 			ImGui::Value("size y", sz.y);
 		}
-		if (ImGui::CollapsingHeader("App Stats", ImGuiTreeNodeFlags_::ImGuiTreeNodeFlags_DefaultOpen)) {
-			//double df = (Lib::getTimeStamp() - frameStart);
-
+		if (ImGui::CollapsingHeader("App Stats", ImGuiTreeNodeFlags_::ImGuiTreeNodeFlags_DefaultOpen)) 
+		{
 			double mdt = std::accumulate(dts.begin(),dts.end(),0.0) / dts.size();
 			ImGui::LabelText("Update Time", "%0.6f", dt);
 			ImGui::LabelText("FPS", "%0.6f", 1.0 / dt);
@@ -150,7 +149,7 @@ int main()
 		}
         window.clear();
 
-		window.setView(v);//keep view up to date in case we want to do something with like... you know what.
+		window.setView(v);
 
 		if (ImGui::CollapsingHeader("Bloom Control")) {
 			ImGui::SliderFloat("bloomWidth", &bloomWidth, 0, 55);//55 is max acceptable kernel size for constants, otherwise we should use a texture
@@ -190,14 +189,3 @@ int main()
 
     return 0;
 }
-
-// Exécuter le programme : Ctrl+F5 ou menu Déboguer > Exécuter sans débogage
-// Déboguer le programme : F5 ou menu Déboguer > Démarrer le débogage
-
-// Astuces pour bien démarrer : 
-//   1. Utilisez la fenêtre Explorateur de solutions pour ajouter des fichiers et les gérer.
-//   2. Utilisez la fenêtre Team Explorer pour vous connecter au contrôle de code source.
-//   3. Utilisez la fenêtre Sortie pour voir la sortie de la génération et d'autres messages.
-//   4. Utilisez la fenêtre Liste d'erreurs pour voir les erreurs.
-//   5. Accédez à Projet > Ajouter un nouvel élément pour créer des fichiers de code, ou à Projet > Ajouter un élément existant pour ajouter des fichiers de code existants au projet.
-//   6. Pour rouvrir ce projet plus tard, accédez à Fichier > Ouvrir > Projet et sélectionnez le fichier .sln.
