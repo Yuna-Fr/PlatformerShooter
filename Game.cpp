@@ -16,7 +16,7 @@
 Game* Game::instance = 0;
 
 static int cols = C::WINDOW_RESOLUTION_X / C::GRID_SIZE;
-static int lastLine = C::RES_Y / C::GRID_SIZE - 1;
+static int lastLine = C::WINDOW_RESOLUTION_Y / C::GRID_SIZE - 1;
 
 Game::Game(sf::RenderWindow * win) 
 {
@@ -31,7 +31,7 @@ Game::Game(sf::RenderWindow * win)
 	else bgTexture.setSmooth(false);
 
 	bg.setTexture(&bgTexture);
-	bg.setSize(sf::Vector2f(C::WINDOW_RESOLUTION_X, C::RES_Y));
+	bg.setSize(sf::Vector2f(C::WINDOW_RESOLUTION_X, C::WINDOW_RESOLUTION_Y));
 
 	bgShader = new HotReloadShader("res/bg.vert", "res/bg.frag"); 
 
@@ -300,12 +300,12 @@ void Game::updateShake(double dt)
 
 		camera.setCenter(
 			C::WINDOW_RESOLUTION_X * 0.5f + offsetX,
-			C::RES_Y * 0.5f + offsetY
+			C::WINDOW_RESOLUTION_Y * 0.5f + offsetY
 		);
 	}
-	else if (camera.getCenter().x != C::WINDOW_RESOLUTION_X * 0.5f || camera.getCenter().y != C::RES_Y * 0.5f)
+	else if (camera.getCenter().x != C::WINDOW_RESOLUTION_X * 0.5f || camera.getCenter().y != C::WINDOW_RESOLUTION_Y * 0.5f)
 	{
-		camera.setCenter(C::WINDOW_RESOLUTION_X * 0.5f, C::RES_Y * 0.5f);
+		camera.setCenter(C::WINDOW_RESOLUTION_X * 0.5f, C::WINDOW_RESOLUTION_Y * 0.5f);
 	}
 }
 
@@ -326,7 +326,7 @@ void Game::drawGrid(sf::RenderWindow& win)
 	if (gridLines.getVertexCount() == 0)
 	{
 		int cols = C::WINDOW_RESOLUTION_X / C::GRID_SIZE;
-		int rows = C::RES_Y / C::GRID_SIZE;
+		int rows = C::WINDOW_RESOLUTION_Y / C::GRID_SIZE;
 
 		sf::Color lineColor(150, 150, 150, 50);
 
@@ -335,7 +335,7 @@ void Game::drawGrid(sf::RenderWindow& win)
 		{
 			float x = i * C::GRID_SIZE;
 			gridLines.append(sf::Vertex({ x, 0 }, lineColor));
-			gridLines.append(sf::Vertex({ x, (float)C::RES_Y }, lineColor));
+			gridLines.append(sf::Vertex({ x, (float)C::WINDOW_RESOLUTION_Y }, lineColor));
 		}
 
 		// Horizontal lines

@@ -1,12 +1,15 @@
 # Platformer Shooter
-The story of a mutant fish with his fish pet defending the deep sea from human polluting.
 
 Made alone in a few days with the SFML Framework
+
+The story of a mutant fish with his fish pet defending the deep sea from human polluting.
+
+![Gameplay Video](Videos\Gameplay.mp4)
 
 ## Feature list
 - Player controller
 - Gamepad support
-- Pet Drone that shoot homing magic missile when he sees an enemy (using Bresenham algorithm + close enough distance)
+- Pet that follows you and shoot homing missile when he sees an enemy (using Bresenham algorithm + close enough distance)
 - Gun :
   - Screenshake when shooting
   - Muzzle fire vfx
@@ -17,19 +20,22 @@ Made alone in a few days with the SFML Framework
   - Enemies basic AI that kill you on contact and turn when there's a wall in front of them.
 
 ## Controls
-In game : 
-- Q et D : pour se déplacer de gauche à droite
-- Espace : pour sauter
-- P : pour tirer des balles
-(Ne vous faites pas toucher par un ennemi, sinon vous mourrez)
+In game :
+- Q and D : to move
+- Space : to Jump
+- P : to shoot bullets
+(Beware the enemy will kill you if you get too close)
+Gamepad controls also available
 
 Level editor : 
-- Sélectionner dans le menu la catégorie qu'on souhaite modifier puis clique gauche pour ajouter et clique droit pour supprimer sur la grille
-- Appuyer sur le bouton save pour sauvegarder
+- Select in the menu a category you'd like to modify
+- Left click : to Add on the grid
+- Right click : to  Delete on the grid
+- Click on the button to save your changes
 
 ## Credits (Images Used)
-- Sprites du joueur + balle : https://dead-pixelsz.itch.io/enemies-series-tiny-enemies7
-- Sprites des enemies : https://itch.io/queue/c/948368/sci-fi-series?game_id=764219&password=
-- Sprites du Pet drone : https://rapidpunches.itch.io/fish-fish-seaturtle-pack
-- Sprites de la balle du pet : moi
+- Sprites for player and bullets : https://dead-pixelsz.itch.io/enemies-series-tiny-enemies7
+- Sprites for enemies : https://itch.io/queue/c/948368/sci-fi-series?game_id=764219&password=
+- Sprites for Pet : https://rapidpunches.itch.io/fish-fish-seaturtle-pack
+- Sprites for Pet Attack : made by myself
 - Background : https://ansimuz.itch.io/underwater-fantasy-pixel-art-environment
